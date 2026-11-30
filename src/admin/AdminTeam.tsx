@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus, Edit2, Trash2, ArrowLeftRight, Users, X, Save } from 'lucide-react';
 import { teamMembers, teamCategories } from '../data/team';
+import { TeamPortrait } from '../components/TeamPortrait';
 import type { TeamMember, TeamCategory } from '../data/team';
 
 interface TeamFormData {
@@ -270,9 +271,8 @@ export default function AdminTeam() {
             >
               {/* Avatar */}
               {member.imageUrl ? (
-                <img
-                  src={member.imageUrl}
-                  alt={member.name}
+                <TeamPortrait
+                  member={member}
                   style={{ width: '3rem', height: '3rem', borderRadius: '50%', border: '2px solid var(--ink)', objectFit: 'cover', flexShrink: 0 }}
                 />
               ) : (

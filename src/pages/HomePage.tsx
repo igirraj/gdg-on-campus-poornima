@@ -2,7 +2,8 @@ import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Zap, Code2, Users, Globe, ArrowUpRight, Camera } from 'lucide-react';
 import { events } from '../data/events';
-import { teamMembers } from '../data/team';
+import { useTeamStore } from '../hooks/useTeamStore';
+import { TeamPortrait } from '../components/TeamPortrait';
 import { EventCard } from '../components/EventCard';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { useInView } from '../hooks/useInView';
@@ -663,8 +664,14 @@ function Programs() {
    --------------------------------------------------------------- */
 function TeamPreview() {
   // Devika in the centre card, flanked by the two co-organisers
-  const [raghav, keshav, devika] = teamMembers;
-  const preview = [raghav, devika, keshav];
+  const { members } = useTeamStore();
+  const preferredOrder = ['raghav-arora', 'devika-kanoongo', 'keshav-verma'];
+  const preview = members.filter(member => member.isCurrent && member.category === 'Organiser')
+    .sort((a, b) => {
+      const rank = (id: string) => preferredOrder.includes(id) ? preferredOrder.indexOf(id) : preferredOrder.length;
+      return rank(a.id) - rank(b.id);
+    }).slice(0, 3);
+  if (!preview.length) return null;
 
   return (
     <section className="section grid-on-white" aria-label="Organizers">
@@ -688,9 +695,8 @@ function TeamPreview() {
               style={{ display: 'flex', alignItems: 'center', gap: '1rem', padding: '1.15rem' }}
             >
               {org.imageUrl ? (
-                <img
-                  src={org.imageUrl}
-                  alt={org.name}
+                <TeamPortrait
+                  member={org}
                   style={{
                     width: '3.25rem',
                     height: '3.25rem',

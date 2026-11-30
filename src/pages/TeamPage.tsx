@@ -3,6 +3,8 @@ import { ExternalLink, Globe, Copy, CheckCheck, Users, ChevronDown } from 'lucid
 import { getCurrentTeam, getPreviousTeamsByChapter, getTeamByCategory, teamCategories, previousChapters } from '../data/team';
 import type { TeamMember } from '../data/team';
 import { socialLinks } from '../data/social';
+import { TeamPortrait } from '../components/TeamPortrait';
+import { useTeamStore } from '../hooks/useTeamStore';
 
 /* ---------------------------------------------------------------
    Copyable community card
@@ -298,9 +300,8 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '1.15rem' }}>
         {member.imageUrl ? (
-          <img
-            src={member.imageUrl}
-            alt={`${member.name} profile photo`}
+          <TeamPortrait
+            member={member}
             style={{
               width: '4.25rem',
               height: '4.25rem',
@@ -347,7 +348,7 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
           </div>
           <span
             className="tag"
-            style={{ background: cat.bg, color: cat.fg, fontSize: '0.6rem' }}
+            style={{ background: cat.bg, color: cat.fg, fontSize: '0.6rem', maxWidth: '100%', whiteSpace: 'normal' }}
           >
             {member.category}
           </span>
@@ -398,10 +399,11 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
 export default function TeamPage() {
   const [view, setView] = useState<'current' | 'previous'>('current');
   const [selectedChapterId, setSelectedChapterId] = useState(previousChapters[0]?.id ?? '');
-  const currentMembers = getCurrentTeam();
+  const { members } = useTeamStore();
+  const currentMembers = getCurrentTeam(members);
   const groupedByCategory = getTeamByCategory(currentMembers);
   const orderedCategories = teamCategories.filter((cat) => groupedByCategory[cat]);
-  const chapters = getPreviousTeamsByChapter();
+  const chapters = getPreviousTeamsByChapter(members);
   const previousCount = chapters.reduce((n, c) => n + c.members.length, 0);
   const selectedChapter =
     chapters.find((c) => c.chapter.id === selectedChapterId) ?? chapters[0];
