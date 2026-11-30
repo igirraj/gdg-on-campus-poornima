@@ -2243,3 +2243,105 @@ kbd {
   .program-marquee-group .program-card { height: 100%; }
   .neo-toast { max-width: calc(100vw - 2rem); white-space: normal; }
 }
+
+/* ============================================================
+   CUSTOM CURSOR — neobrutalist follower (desktop pointers only)
+   ------------------------------------------------------------
+   CustomCursor.tsx adds `has-custom-cursor` to <html> on the first
+   pointer move, which hides the stock cursor everywhere except text
+   fields (native I-beam for caret placement) and disabled controls
+   (not-allowed). Touch devices and no-JS visits never get the class
+   — they keep the normal cursor. The follower itself follows the
+   pointer via a pinned transition (JS sets the target transform on
+   every pointermove), and state tweens are pinned with !important
+   so they still animate under prefers-reduced-motion — the same
+   carve-out the preloader and hero use. Transitions are switched
+   off while the follower is hidden so it always appears AT the
+   pointer instead of flying across the screen.
+   ============================================================ */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+
+html.has-custom-cursor textarea:not(:disabled),
+html.has-custom-cursor [contenteditable]:not([contenteditable='false']),
+html.has-custom-cursor input:not(:disabled):not([type='checkbox']):not([type='radio']):not([type='button']):not([type='submit']):not([type='reset']):not([type='range']):not([type='file']) {
+  cursor: text !important;
+}
+
+html.has-custom-cursor *:disabled {
+  cursor: not-allowed !important;
+}
+
+.cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10000; /* above the preloader (9999) */
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px; /* centre the square on the pointer */
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform;
+}
+
+.cursor-follower.is-visible {
+  opacity: 1;
+  transition:
+    transform 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.15s ease !important;
+}
+
+/* Hidden (first frame, window left, or over a native-cursor target):
+   no transition, so the next move lands instantly in place. */
+.cursor-follower.is-visible.is-native,
+.cursor-follower:not(.is-visible) {
+  transition: none !important;
+}
+
+.cursor-follower.is-native {
+  opacity: 0; /* text fields & disabled controls keep the native cursor */
+}
+
+.cursor-follower-box {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.18s ease,
+    box-shadow 0.18s ease !important;
+}
+
+/* Google-blue accent dot */
+.cursor-follower-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 6px;
+  height: 6px;
+  background: var(--blue);
+}
+
+/* Hovering anything clickable: snap up, flip to brand yellow. */
+.cursor-follower.is-hover .cursor-follower-box {
+  transform: scale(2.6) rotate(-6deg);
+  background: var(--yellow);
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* Click: pressed down, shadow collapses (rest of the page does this too). */
+.cursor-follower.is-press .cursor-follower-box {
+  transform: scale(0.75);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.cursor-follower.is-hover.is-press .cursor-follower-box {
+  transform: scale(2.1) rotate(-6deg);
+  box-shadow: 1px 1px 0 var(--ink);
+}

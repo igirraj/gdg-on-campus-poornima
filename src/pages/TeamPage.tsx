@@ -268,13 +268,13 @@ function ChapterDropdown({
    --------------------------------------------------------------- */
 const categoryStyles: Record<string, { bg: string; fg: string }> = {
   Organiser: { bg: 'var(--blue)', fg: '#FFFFFF' },
-  'Technical Lead': { bg: 'var(--coral)', fg: 'var(--ink)' },
-  'Media Lead': { bg: 'var(--yellow)', fg: 'var(--ink)' },
+  'Technical Lead': { bg: 'var(--red)', fg: '#FFFFFF' },
+  'Media Lead': { bg: 'var(--blue)', fg: '#FFFFFF' },
   'Community Coordinator': { bg: 'var(--mint)', fg: 'var(--ink)' },
-  'Production Lead': { bg: 'var(--yellow)', fg: 'var(--ink)' },
+  'Production Lead': { bg: 'var(--coral)', fg: 'var(--ink)' },
   'Operations Lead': { bg: 'var(--gray-100)', fg: 'var(--ink)' },
   'Training Lead': { bg: 'var(--mint)', fg: 'var(--ink)' },
-  'Marketing Lead': { bg: 'var(--coral)', fg: 'var(--ink)' },
+  'Marketing Lead': { bg: 'var(--red)', fg: '#FFFFFF' },
   'Content Lead': { bg: 'var(--blue)', fg: '#FFFFFF' },
 };
 
