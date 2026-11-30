@@ -61,6 +61,7 @@ export function Navbar() {
           {/* Brand */}
           <Link
             to="/"
+            className="navbar-brand"
             aria-label="GDG on Campus Poornima University — Home"
             style={{
               display: 'flex',
@@ -72,6 +73,7 @@ export function Navbar() {
           >
             <img
               src={GDG_LOGO_DARK}
+              className="navbar-logo"
               alt="Google Developer Group on Campus Poornima University"
               style={{ height: '24px', width: 'auto', display: 'block' }}
               loading="eager"

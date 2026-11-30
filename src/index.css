@@ -1655,6 +1655,21 @@ kbd {
 }
 
 @media (max-width: 1080px) {
+  .navbar-brand {
+    width: min(230px, calc(100vw - 6rem));
+    min-width: 0;
+    flex: 0 1 auto !important;
+  }
+
+  .navbar-brand .navbar-logo {
+    display: block;
+    width: 100% !important;
+    height: 24px !important;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
   .desktop-nav {
     display: none !important;
   }
@@ -2231,8 +2246,6 @@ kbd {
   button[aria-label="Close command palette"] { min-width: 44px; min-height: 44px; }
   #mobile-menu .nav-link, .chapter-option { min-height: 44px; }
   .btn, .nav-join { white-space: normal; text-align: center; }
-  .navbar .section-container > div > a { min-width: 0; flex-shrink: 1 !important; }
-  .navbar img { height: auto !important; max-height: 24px; }
   input.neo-input, select.neo-input, textarea.neo-input { font-size: 16px; }
   .hero-terminal { min-width: 0; width: 19.5rem; max-width: calc(100vw - 2rem); }
   .home-hero .hero-visual { max-width: 100%; }
