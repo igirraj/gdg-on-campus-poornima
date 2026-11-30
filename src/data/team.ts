@@ -42,6 +42,8 @@ export const teamCategories: TeamCategory[] = [
   'Content Lead',
 ];
 
+// Add optional social: { linkedin: 'https://...', instagram: 'https://...' }
+// to a member below to show their links on the home and team pages.
 // Verified organizer data from: https://gdg.community.dev/gdg-on-campus-poornima-university-jaipur-india/
 export const teamMembers: TeamMember[] = [
   {

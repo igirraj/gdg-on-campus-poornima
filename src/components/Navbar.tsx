@@ -67,42 +67,6 @@ export function Navbar() {
               style={{ height: '24px', width: 'auto', display: 'block' }}
               loading="eager"
             />
-            <span
-              className="chapter-label"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: '0.55rem',
-                paddingLeft: '54.2px',
-              }}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.56rem',
-                  color: 'var(--gray-500)',
-                  textTransform: 'uppercase',
-                  letterSpacing: '0.1em',
-                  lineHeight: 1.2,
-                  display: 'block',
-                }}
-              >
-                on Campus
-              </span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-heading)',
-                  fontWeight: 700,
-                  fontSize: '0.8rem',
-                  color: 'var(--ink)',
-                  lineHeight: 1.2,
-                  letterSpacing: '-0.01em',
-                  display: 'block',
-                }}
-              >
-                Poornima University
-              </span>
-            </span>
           </Link>
 
           {/* Desktop nav */}

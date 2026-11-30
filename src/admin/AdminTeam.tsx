@@ -63,6 +63,10 @@ function TeamForm({
         </button>
       </div>
 
+      <p style={{ marginBottom: '1rem', fontSize: '0.85rem' }}>
+        Team editing is not connected to a backend yet. Changes made here cannot be saved or published.
+      </p>
+
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }} className="admin-form-grid">
         <div>
           <label className="neo-label">Full Name *</label>

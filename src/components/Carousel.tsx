@@ -13,6 +13,8 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 interface CarouselProps {
   children: ReactNode;
   interval?: number;
+  className?: string;
+  continueOnHover?: boolean;
 }
 
 /**
@@ -41,12 +43,9 @@ function entranceStyle(realIndex: number): CSSProperties {
  * identical real slide with transitions off — identical pixels, an
  * invisible jump.
  *
- * Autoplay is JS-driven (like the hero's verb cycle and the stats
- * count-up), so it keeps cycling even under prefers-reduced-motion; only
- * the glide itself is a CSS transition, which the global reduce rule
- * turns into an instant snap.
+ * Autoplay pauses on interaction and starts stopped for reduced motion.
  */
-export function Carousel({ children, interval = 4500 }: CarouselProps) {
+export function Carousel({ children, interval = 4500, className = '', continueOnHover = false }: CarouselProps) {
   const slides = Children.toArray(children);
   const n = slides.length;
 
@@ -57,6 +56,7 @@ export function Carousel({ children, interval = 4500 }: CarouselProps) {
   // turns transitions on right after the first paint.
   const [animate, setAnimate] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [step, setStep] = useState(0);
   const viewportRef = useRef<HTMLDivElement>(null);
 
@@ -76,10 +76,10 @@ export function Carousel({ children, interval = 4500 }: CarouselProps) {
 
   // Autoplay — pauses on hover/focus so readers aren't yanked mid-card
   useEffect(() => {
-    if (paused || n < 2) return;
+    if (paused || stopped || n < 2) return;
     const id = window.setInterval(() => setSlot((s) => (s >= n + 1 ? s : s + 1)), interval);
     return () => window.clearInterval(id);
-  }, [paused, n, interval]);
+  }, [paused, stopped, n, interval]);
 
   // After sliding onto a clone, snap to the identical real slide (no transition)
   const handleTransitionEnd = (e: TransitionEvent<HTMLDivElement>) => {
@@ -120,11 +120,16 @@ export function Carousel({ children, interval = 4500 }: CarouselProps) {
 
   return (
     <div
-      className="carousel"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
+      className={`carousel ${className}`}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Featured cards"
+      onPointerEnter={() => { if (!continueOnHover) setPaused(true); }}
+      onPointerLeave={() => { if (!continueOnHover) setPaused(false); }}
       onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
+      }}
     >
       <div className="carousel-viewport" ref={viewportRef}>
         <div
@@ -150,6 +155,9 @@ export function Carousel({ children, interval = 4500 }: CarouselProps) {
       </div>
 
       <div className="carousel-controls">
+        <button type="button" className="carousel-toggle" onClick={() => setStopped((value) => !value)}>
+          {stopped ? 'Play' : 'Pause'} <span aria-hidden="true">{stopped ? '▶' : 'Ⅱ'}</span>
+        </button>
         <span className="carousel-counter" aria-live="polite">
           {String(real + 1).padStart(2, '0')} / {String(n).padStart(2, '0')}
         </span>

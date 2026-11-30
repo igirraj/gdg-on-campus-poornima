@@ -1,13 +1,12 @@
 import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Zap, Code2, Users, Globe, ArrowUpRight } from 'lucide-react';
+import { ArrowRight, Zap, Code2, Users, Globe, ArrowUpRight, Camera } from 'lucide-react';
 import { events } from '../data/events';
 import { teamMembers } from '../data/team';
 import { EventCard } from '../components/EventCard';
 import { useBookmarks } from '../hooks/useBookmarks';
 import { useInView } from '../hooks/useInView';
 import { GDG_LOGO_DARK } from '../components/Navbar';
-import { Carousel } from '../components/Carousel';
 
 /* ---------------------------------------------------------------
    Headline verb — cycles through the brand palette
@@ -58,12 +57,12 @@ function useCardPhrase() {
    Hero terminal — one clean, self-contained block
    --------------------------------------------------------------- */
 const terminalLines = [
-  { cmd: true, text: 'git clone gdg-poornima-community' },
-  { cmd: false, text: '✓ 3 workshops, 1 hackathon cloned' },
-  { cmd: true, text: 'npm run build-something-cool' },
-  { cmd: false, text: '✓ shipping ideas that matter' },
-  { cmd: true, text: './join --community poornima' },
-  { cmd: false, text: '✓ welcome aboard 🚀' },
+  { cmd: true, text: 'npx create-big-ideas' },
+  { cmd: false, text: '✦ imagination: unlocked' },
+  { cmd: true, text: 'npm run build-the-future' },
+  { cmd: false, text: '✓ ideas + code + community' },
+  { cmd: true, text: 'git commit -m "let\'s ship it"' },
+  { cmd: false, text: '🚀 ready to make some magic' },
 ];
 
 // Character offsets for the typewriter (module scope = stable refs).
@@ -133,7 +132,7 @@ function Hero() {
 
   return (
     <section
-      className="grid-on-white"
+      className="grid-on-white home-hero"
       style={{
         borderBottom: '3px solid var(--ink)',
         padding: '5rem 0 3rem',
@@ -151,10 +150,10 @@ function Hero() {
             alignItems: 'center',
           }}
         >
-          <div>
+          <div className="hero-copy">
             {/* Kicker */}
             <div
-              className="fade-up"
+              className="fade-up hero-kicker"
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
@@ -181,21 +180,61 @@ function Hero() {
               Jaipur, India · Est. by students
             </div>
 
-            <img
-              src={GDG_LOGO_DARK}
-              alt="Google Developer Group on Campus Poornima University"
-              className="fade-up"
-              style={{ height: '26px', width: 'auto', marginBottom: '1.5rem', display: 'block', animationDelay: '0.05s' }}
-            />
+            <div
+              className="fade-up hero-identity"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '0.85rem',
+                marginBottom: '1.5rem',
+                animationDelay: '0.05s',
+              }}
+            >
+              <img
+                src={GDG_LOGO_DARK}
+                alt="Google Developer Group on Campus Poornima University"
+                style={{ height: '26px', width: 'auto', display: 'block' }}
+              />
+              <span style={{ display: 'flex', flexDirection: 'column', gap: '0.15rem' }}>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.56rem',
+                    color: 'var(--gray-500)',
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.1em',
+                    lineHeight: 1.2,
+                    display: 'block',
+                  }}
+                >
+                  on Campus
+                </span>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-heading)',
+                    fontWeight: 700,
+                    fontSize: '0.8rem',
+                    color: 'var(--ink)',
+                    lineHeight: 1.2,
+                    letterSpacing: '-0.01em',
+                    display: 'block',
+                  }}
+                >
+                  Poornima University
+                </span>
+              </span>
+            </div>
 
             <h1
+              className="hero-headline"
               aria-label="Don’t just scroll. Build something."
               style={{ marginBottom: '1.5rem', letterSpacing: '-0.04em', lineHeight: 1.02 }}
             >
               <span aria-hidden="true" className="fade-up" style={{ display: 'block', animationDelay: '0.1s' }}>
                 Don’t just scroll.
               </span>
-              <span aria-hidden="true" className="fade-up" style={{ display: 'block', marginTop: '0.12em', animationDelay: '0.18s' }}>
+              <span aria-hidden="true" className="fade-up hero-headline-action" style={{ display: 'block', marginTop: '0.12em', animationDelay: '0.18s' }}>
                 <span className="hl hl-rotate" style={{ background: word.bg, color: word.fg }}>
                   {word.text}
                 </span>{' '}
@@ -210,7 +249,7 @@ function Hero() {
             </h1>
 
             <p
-              className="fade-up"
+              className="fade-up hero-description"
               style={{ fontSize: '1.05rem', maxWidth: '34rem', marginBottom: '2.25rem', animationDelay: '0.26s' }}
             >
               A student-run developer community at Poornima University. We learn Google tech the only
@@ -219,7 +258,7 @@ function Hero() {
             </p>
 
             <div
-              className="fade-up"
+              className="fade-up hero-actions"
               style={{ display: 'flex', gap: '0.9rem', flexWrap: 'wrap', marginBottom: '2.5rem', animationDelay: '0.34s' }}
             >
               <Link to="/events" className="btn btn-ink btn-lg">
@@ -236,7 +275,7 @@ function Hero() {
             </div>
 
             <div
-              className="fade-up"
+              className="fade-up hero-pillars"
               style={{
                 display: 'flex',
                 gap: '2rem',
@@ -300,6 +339,12 @@ function Hero() {
 
           {/* Visual */}
           <div className="hero-visual" style={{ flexShrink: 0 }}>
+            <span className="hero-orbit hero-orbit-one" aria-hidden="true" />
+            <span className="hero-orbit hero-orbit-two" aria-hidden="true" />
+            <span className="hero-spark hero-spark-one" aria-hidden="true">✳</span>
+            <span className="hero-spark hero-spark-two" aria-hidden="true">✦</span>
+            <span className="hero-float-label hero-float-label-one" aria-hidden="true">IDEAS → REALITY</span>
+            <span className="hero-float-label hero-float-label-two" aria-hidden="true">LET'S BUILD ✳</span>
             {/* Confetti scattered through the empty space */}
             <span className="hero-dot hero-dot-blue" aria-hidden="true" />
             <span className="hero-dot hero-dot-yellow" aria-hidden="true" />
@@ -505,6 +550,7 @@ function FeaturedEvents() {
    Programs — the single dark section
    --------------------------------------------------------------- */
 function Programs() {
+  const [motionStopped, setMotionStopped] = useState(false);
   const items = [
     {
       icon: <Zap size={22} />,
@@ -534,7 +580,7 @@ function Programs() {
   return (
     <section
       ref={ref}
-      className={`section section-dark anim-slide${inView ? ' is-inview' : ''}`}
+      className={`section section-dark anim-slide marquee-section${inView ? ' is-inview' : ''}`}
       aria-label="Programs"
     >
       <div className="section-container">
@@ -548,11 +594,15 @@ function Programs() {
           </Link>
         </div>
 
-        <Carousel>
-          {items.map((item, i) => (
+        <div className={`program-carousel program-marquee${motionStopped ? ' is-paused' : ''}`}>
+          <div className="program-marquee-viewport">
+            <div className="program-marquee-track">
+              {[0, 1].map((copy) => (
+                <div className="program-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                  {items.map((item, i) => (
+            <div className="carousel-slide" key={item.title}>
             <div
-              key={item.title}
-              className="panel-dark"
+              className="panel-dark program-card"
               style={{ '--accent': item.accent, display: 'flex', flexDirection: 'column', gap: '0.85rem' } as CSSProperties}
             >
               <div
@@ -590,9 +640,19 @@ function Programs() {
               </div>
               <h3 style={{ fontSize: '1.15rem', color: item.accent }}>{item.title}</h3>
               <p style={{ fontSize: '0.9rem' }}>{item.description}</p>
+              <span className="program-card-decoration" aria-hidden="true">0{i + 1}</span>
+              <span className="program-card-tag" aria-hidden="true">LEARN <span>✳</span> BUILD <span>✳</span> CONNECT</span>
             </div>
-          ))}
-        </Carousel>
+            </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+          <button type="button" className="carousel-toggle program-motion-toggle" onClick={() => setMotionStopped((value) => !value)}>
+            {motionStopped ? 'Play' : 'Pause'} <span aria-hidden="true">{motionStopped ? '▶' : 'Ⅱ'}</span>
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -685,6 +745,20 @@ function TeamPreview() {
                 >
                   {org.role}
                 </div>
+                {(org.social?.linkedin || org.social?.instagram) && (
+                  <div className="organizer-socials">
+                    {org.social.linkedin && (
+                      <a href={org.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${org.name} on LinkedIn`}>
+                        <Globe size={15} aria-hidden="true" /> LinkedIn
+                      </a>
+                    )}
+                    {org.social.instagram && (
+                      <a href={org.social.instagram} target="_blank" rel="noopener noreferrer" aria-label={`${org.name} on Instagram`}>
+                        <Camera size={15} aria-hidden="true" /> Instagram
+                      </a>
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           ))}

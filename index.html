@@ -66,7 +66,10 @@
            reports prefers-reduced-motion — these selectors out-specify the
            global `*` flatten rule in src/index.css. Every other animation on
            the page keeps its reduced-motion behavior. */
-        transition: opacity 0.45s ease, visibility 0.45s ease !important;
+        /* Layered exit — the backdrop fades a beat after the stage lifts away */
+        transition: opacity 0.5s ease 0.12s, visibility 0.55s ease 0.12s !important;
+        /* Subtle grid drift keeps the backdrop alive behind the swirl */
+        animation: pre-grid-drift 14s linear infinite !important;
       }
 
       #gdg-preloader.gdg-preloader--exit {
@@ -84,11 +87,12 @@
         position: relative;
         width: 160px;
         height: 160px;
-        transition: transform 0.45s ease, opacity 0.45s ease !important;
+        transition: transform 0.42s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.34s ease !important;
       }
 
+      /* Exit: the stage lifts away first, the backdrop fades behind it */
       #gdg-preloader.gdg-preloader--exit .pre-stage {
-        transform: scale(1.12);
+        transform: translateY(-28px) scale(1.08);
         opacity: 0;
       }
 
@@ -166,29 +170,19 @@
         pointer-events: none;
       }
 
-      /* The official GDG logo materializing out of the swirling colors */
+      /* The official GDG logo materializing out of the swirling colors,
+         then breathing gently while the page finishes loading. Breathe is
+         listed FIRST so it takes over transform the moment it starts —
+         logo-form's `both` fill would otherwise pin scale(1) forever. */
       .pre-logo {
         position: absolute;
         inset: 0;
         width: 160px;
         height: 160px;
         opacity: 0;
-        animation: pre-logo-form 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both !important;
-      }
-
-      .pre-caption {
-        position: absolute;
-        top: calc(100% + 1.35rem);
-        left: 50%;
-        white-space: nowrap;
-        font-family: 'Google Sans Code', ui-monospace, monospace;
-        font-size: 0.62rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.22em;
-        color: #5f6368;
-        opacity: 0;
-        animation: pre-fade-up 0.65s ease 1.8s both !important;
+        animation:
+          pre-breathe 2.4s ease-in-out 2.05s infinite,
+          pre-logo-form 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both !important;
       }
 
       /* Bottom progress rail — four Google colors revealed as it fills */
@@ -208,6 +202,7 @@
         top: 0;
         bottom: 0;
         width: 0;
+        overflow: hidden; /* clips the sheen to the filled portion */
         background-image: linear-gradient(
           to right,
           #4285f4 0 25%,
@@ -215,6 +210,43 @@
           #f9ab00 50% 75%,
           #34a853 75% 100%
         );
+      }
+
+      /* Light sweep travelling across the filled part of the rail */
+      .pre-progress-fill::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -50%;
+        width: 50%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+        animation: pre-sheen 1.5s ease-in-out infinite !important;
+      }
+
+      /* Backdrop grid drifts one cell diagonally — seamless loop */
+      @keyframes pre-grid-drift {
+        to {
+          background-position: 44px 44px;
+        }
+      }
+
+      @keyframes pre-sheen {
+        to {
+          transform: translateX(300%);
+        }
+      }
+
+      /* Gentle breathing while the page finishes loading */
+      @keyframes pre-breathe {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+
+        50% {
+          transform: scale(1.045);
+        }
       }
 
       /* One journey per capsule: streak in from its edge with a tumble,
@@ -283,18 +315,6 @@
         }
       }
 
-      @keyframes pre-fade-up {
-        from {
-          opacity: 0;
-          transform: translate(-50%, 10px);
-        }
-
-        to {
-          opacity: 1;
-          transform: translate(-50%, 0);
-        }
-      }
-
       /* NOTE: the preloader intentionally does NOT honor prefers-reduced-motion —
          the intro always plays (every timing above is pinned with !important so
          the global reduce rule in src/index.css can't flatten it). All other
@@ -306,7 +326,7 @@
     <div
       id="gdg-preloader"
       role="status"
-      aria-label="Loading GDG on Campus Poornima University website"
+      aria-label="Loading GDG on Campus website"
     >
       <div class="pre-stage">
         <span class="pre-piece pre-piece-blue"></span>
@@ -315,7 +335,6 @@
         <span class="pre-piece pre-piece-green"></span>
         <span class="pre-ring"></span>
         <img class="pre-logo" src="/favicon-192.png" alt="" />
-        <span class="pre-caption">Poornima University · Jaipur</span>
       </div>
       <div class="pre-progress">
         <div class="pre-progress-fill" id="gdg-pre-fill"></div>
@@ -370,7 +389,7 @@
               document.body.classList.remove('gdg-preloading');
               window.setTimeout(function () {
                 if (pre.parentNode) pre.parentNode.removeChild(pre);
-              }, 450);
+              }, 700); // matches backdrop fade (0.12s delay + 0.5s)
             }, 240);
           }, wait);
         }

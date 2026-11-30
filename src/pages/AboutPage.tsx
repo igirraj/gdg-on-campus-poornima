@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { useInView } from '../hooks/useInView';
 import {
@@ -22,7 +22,6 @@ import {
   Camera,
 } from 'lucide-react';
 import { socialLinks } from '../data/social';
-import { Carousel } from '../components/Carousel';
 
 function AboutHero() {
   return (
@@ -205,6 +204,7 @@ function WhoWeAre() {
 }
 
 function Values() {
+  const [motionStopped, setMotionStopped] = useState(false);
   const values = [
     {
       title: 'Learn by Doing',
@@ -231,7 +231,7 @@ function Values() {
   return (
     <section
       ref={ref}
-      className={`section section-dark anim-slide${inView ? ' is-inview' : ''}`}
+      className={`section section-dark anim-slide marquee-section${inView ? ' is-inview' : ''}`}
       aria-label="Our values"
     >
       <div className="section-container">
@@ -243,28 +243,33 @@ function Values() {
           </div>
         </div>
 
-        <Carousel>
-          {values.map((val, i) => (
-            <div
-              key={val.title}
-              className="panel-dark"
-              style={{ '--accent': val.accent, display: 'flex', flexDirection: 'column', gap: '0.85rem' } as CSSProperties}
-            >
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.7rem',
-                  color: 'rgba(255,255,255,0.35)',
-                }}
-                aria-hidden="true"
-              >
-                0{i + 1}
-              </span>
-              <h3 style={{ fontSize: '1.2rem', color: val.accent }}>{val.title}</h3>
-              <p style={{ fontSize: '0.92rem' }}>{val.description}</p>
+        <div className={`program-carousel program-marquee${motionStopped ? ' is-paused' : ''}`}>
+          <div className="program-marquee-viewport">
+            <div className="program-marquee-track">
+              {[0, 1].map((copy) => (
+                <div className="program-marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+                  {values.map((val, i) => (
+                    <div className="carousel-slide" key={val.title}>
+                      <div
+                        className="panel-dark program-card"
+                        style={{ '--accent': val.accent, display: 'flex', flexDirection: 'column', gap: '0.85rem' } as CSSProperties}
+                      >
+                        <span className="values-card-number" aria-hidden="true">0{i + 1} / 03</span>
+                        <h3 style={{ color: val.accent }}>{val.title}</h3>
+                        <p>{val.description}</p>
+                        <span className="program-card-decoration" aria-hidden="true">0{i + 1}</span>
+                        <span className="program-card-tag" aria-hidden="true">LEARN <span>✳</span> BUILD <span>✳</span> CONNECT</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ))}
             </div>
-          ))}
-        </Carousel>
+          </div>
+          <button type="button" className="carousel-toggle program-motion-toggle" onClick={() => setMotionStopped((value) => !value)}>
+            {motionStopped ? 'Play' : 'Pause'} <span aria-hidden="true">{motionStopped ? '▶' : 'Ⅱ'}</span>
+          </button>
+        </div>
       </div>
     </section>
   );
@@ -548,6 +553,61 @@ function WhatWeCover() {
   );
 }
 
+function YourFirstBuild() {
+  const stages = [
+    {
+      number: '01',
+      title: 'Bring your curiosity',
+      description: 'Choose a topic that interests you, check the event details, and bring a laptop if the session calls for one. Questions are always welcome.',
+      color: 'var(--blue)',
+      icon: <Lightbulb size={20} />,
+    },
+    {
+      number: '02',
+      title: 'Make something small',
+      description: 'Follow along, try the tools, and work through the tricky bits with other learners. A simple first version is a great place to start.',
+      color: 'var(--coral)',
+      icon: <Code2 size={20} />,
+    },
+    {
+      number: '03',
+      title: 'Share what you learned',
+      description: 'Show someone your progress, ask for feedback, or keep building after the event. Your next idea might start a new collaboration.',
+      color: 'var(--mint)',
+      icon: <Users size={20} />,
+    },
+  ];
+
+  return (
+    <section className="section grid-on-white" aria-label="Your first build">
+      <div className="section-container">
+        <div className="section-head">
+          <div>
+            <div className="section-label">Your journey</div>
+            <h2>From curious to creator</h2>
+            <p>Not sure where to start? Every project begins with one small step.</p>
+          </div>
+          <Link to="/events" className="btn btn-secondary">
+            Explore events <ArrowRight size={15} />
+          </Link>
+        </div>
+        <div className="card-grid about-journey-grid">
+          {stages.map((stage) => (
+            <article key={stage.number} className="neo-card about-journey-card" style={{ '--journey-accent': stage.color } as CSSProperties}>
+              <div className="about-journey-top">
+                <span className="about-journey-icon" aria-hidden="true">{stage.icon}</span>
+                <span className="about-journey-number" aria-hidden="true">{stage.number}</span>
+              </div>
+              <h3>{stage.title}</h3>
+              <p>{stage.description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function FAQ() {
   const faqs = [
     {
@@ -573,6 +633,14 @@ function FAQ() {
     {
       q: 'Can I help run things or give a talk?',
       a: 'Please do. Pitch a session, mentor a study jam, or join the core team — talk to any organizer or ping us on the channels.',
+    },
+    {
+      q: 'Do I need a project or a team before I join?',
+      a: 'No. Come with an idea if you have one, or simply join a session to learn and meet other students. You can find collaborators as you go.',
+    },
+    {
+      q: 'What should I bring to a workshop?',
+      a: 'Check the event details for any equipment or setup instructions. For hands-on sessions, a laptop can be useful; contact the organizers if you have questions.',
     },
   ];
 
@@ -678,6 +746,7 @@ export default function AboutPage() {
       <WhatWeCover />
       <Values />
       <WhatWeDo />
+      <YourFirstBuild />
       <HowToJoin />
       <FAQ />
       <JoinCTA />
