@@ -29,7 +29,7 @@ export type BlogCategory = (typeof blogCategories)[number];
 export const blogPosts: BlogPost[] = [];
 
 export const getBlogBySlug = (slug: string): BlogPost | undefined =>
-  blogPosts.find((p) => p.slug === slug);
+  blogPosts.find((p) => p.slug === slug && p.status === 'published');
 
 export const getPublishedPosts = (): BlogPost[] =>
   blogPosts.filter((p) => p.status === 'published');

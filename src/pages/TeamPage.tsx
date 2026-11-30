@@ -117,11 +117,15 @@ function ChapterDropdown({
   // Close when clicking outside or pressing Escape
   useEffect(() => {
     if (!open) return;
+    wrapRef.current?.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
     const onDocMouseDown = (e: MouseEvent) => {
       if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
     };
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setOpen(false);
+      if (e.key === 'Escape') {
+        setOpen(false);
+        wrapRef.current?.querySelector<HTMLButtonElement>('.chapter-select-btn')?.focus();
+      }
     };
     document.addEventListener('mousedown', onDocMouseDown);
     document.addEventListener('keydown', onKeyDown);
@@ -136,8 +140,9 @@ function ChapterDropdown({
   return (
     <div ref={wrapRef} style={{ position: 'relative', display: 'inline-block', marginBottom: '1.75rem' }}>
       <style>{`
-        .chapter-select-btn:hover { background: var(--yellow-soft); }
-        .chapter-option:hover { background: var(--yellow-soft); }
+        .chapter-select-btn:hover { background: var(--yellow); color: var(--ink); }
+        .chapter-option[aria-selected="true"] { background: var(--yellow); }
+        .chapter-option:hover:not([aria-selected="true"]) { background: var(--yellow-soft); }
         .chapter-option:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
       `}</style>
 
@@ -177,12 +182,24 @@ function ChapterDropdown({
         <div
           role="listbox"
           aria-label="Chapters"
+          onKeyDown={(event) => {
+            const options = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="option"]'));
+            const index = options.indexOf(document.activeElement as HTMLButtonElement);
+            let next = index;
+            if (event.key === 'ArrowDown') next = (index + 1) % options.length;
+            else if (event.key === 'ArrowUp') next = (index - 1 + options.length) % options.length;
+            else if (event.key === 'Home') next = 0;
+            else if (event.key === 'End') next = options.length - 1;
+            else return;
+            event.preventDefault();
+            options[next]?.focus();
+          }}
           style={{
             position: 'absolute',
             top: 'calc(100% + 0.55rem)',
             left: 0,
             zIndex: 40,
-            minWidth: '280px',
+            width: '280px',
             maxWidth: 'calc(100vw - 3rem)',
             background: 'var(--white)',
             border: '2px solid var(--ink)',
@@ -205,6 +222,7 @@ function ChapterDropdown({
                 onClick={() => {
                   onChange(chapter.id);
                   setOpen(false);
+                  wrapRef.current?.querySelector<HTMLButtonElement>('.chapter-select-btn')?.focus();
                 }}
                 style={{
                   display: 'flex',
@@ -216,7 +234,6 @@ function ChapterDropdown({
                   cursor: 'pointer',
                   textAlign: 'left',
                   border: isActive ? '2px solid var(--ink)' : '2px solid transparent',
-                  background: isActive ? 'var(--yellow)' : 'transparent',
                   color: 'var(--ink)',
                   fontFamily: 'var(--font-heading)',
                   fontWeight: 700,
@@ -424,7 +441,7 @@ export default function TeamPage() {
             </a>
           </div>
 
-          <div style={{ marginTop: '2rem', display: 'flex', gap: '0.5rem' }}>
+          <div style={{ marginTop: '2rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             <button
               onClick={() => setView('current')}
               aria-pressed={view === 'current'}

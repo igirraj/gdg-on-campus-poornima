@@ -28,8 +28,9 @@ export default function AdminLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
-  // Check auth - placeholder for Supabase integration
-  const isAuthenticated = sessionStorage.getItem('gdg-admin-auth') === 'true';
+  // Fail closed until a backend can verify sessions and authorize every request.
+  // Browser storage is user-controlled and must never grant admin access.
+  const isAuthenticated = false;
 
   if (!isAuthenticated) {
     // Redirect to login. <Navigate> is the correct way to do this during
@@ -37,7 +38,7 @@ export default function AdminLayout() {
     return <Navigate to="/admin/login" replace />;
   }
 
-  const currentRole = sessionStorage.getItem('gdg-admin-role') || 'Organiser';
+  const currentRole = 'Organiser';
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: '#F0F0F0' }}>

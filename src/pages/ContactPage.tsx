@@ -81,7 +81,6 @@ export default function ContactPage() {
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
@@ -93,7 +92,7 @@ export default function ContactPage() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const validationErrors = validateForm(formData);
 
@@ -104,9 +103,6 @@ export default function ContactPage() {
       return;
     }
 
-    setIsSubmitting(true);
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    setIsSubmitting(false);
     setSubmitted(true);
   };
 
@@ -132,7 +128,7 @@ export default function ContactPage() {
           >
             <CheckCircle2 size={36} />
           </span>
-          <h1 style={{ marginBottom: '1rem' }}>Message received!</h1>
+          <h1 style={{ marginBottom: '1rem' }}>Demo complete — nothing sent</h1>
           <p style={{ fontSize: '1.05rem', maxWidth: '480px', margin: '0 auto 1.5rem' }}>
             Thanks for reaching out, <strong style={{ color: 'var(--ink)' }}>{formData.name}</strong>.
           </p>
@@ -171,7 +167,7 @@ export default function ContactPage() {
               }}
               className="btn btn-secondary"
             >
-              Send Another Message
+              Back to demo form
             </button>
           </div>
         </div>
@@ -340,11 +336,9 @@ export default function ContactPage() {
                     id="submit-contact-form"
                     type="submit"
                     className="btn btn-primary btn-lg"
-                    disabled={isSubmitting}
                     style={{ alignSelf: 'flex-start' }}
-                    aria-busy={isSubmitting}
                   >
-                    {isSubmitting ? 'Sending...' : 'Send Message →'}
+                    Try demo form →
                   </button>
                 </div>
               </form>

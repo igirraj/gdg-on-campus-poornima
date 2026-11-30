@@ -125,6 +125,10 @@ export default function AdminLogin() {
 
           {/* Form */}
           <form onSubmit={handleSubmit} style={{ padding: '2rem' }}>
+            <p role="status" style={{ marginBottom: '1.25rem', fontSize: '.9rem' }}>
+              Admin sign-in is unavailable until secure authentication is connected.
+              Please do not enter your credentials here.
+            </p>
             {error && (
               <div
                 style={{
@@ -149,13 +153,13 @@ export default function AdminLogin() {
                 </label>
                 <input
                   id="admin-email"
+                  disabled
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="neo-input"
                   placeholder="organizer@poornima.edu.in"
                   autoComplete="email"
-                  autoFocus
                 />
               </div>
               <div>
@@ -164,6 +168,7 @@ export default function AdminLogin() {
                 </label>
                 <input
                   id="admin-password"
+                  disabled
                   type="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -175,7 +180,7 @@ export default function AdminLogin() {
               <button
                 type="submit"
                 className="btn btn-ink btn-lg"
-                disabled={isLoading}
+                disabled
                 style={{ width: '100%', justifyContent: 'center', opacity: isLoading ? 0.7 : 1 }}
               >
                 {isLoading ? 'Authenticating...' : 'Sign In →'}

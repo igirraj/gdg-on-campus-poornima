@@ -19,13 +19,22 @@ const GDG_LOGO_DARK =
 export { GDG_LOGO_DARK };
 
 export function Navbar() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openLocation, setOpenLocation] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const menuOpen = openLocation === location.key;
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [location]);
+    if (!menuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setOpenLocation(null);
+        document.getElementById('mobile-menu-toggle')?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -106,7 +115,7 @@ export function Navbar() {
           {/* Mobile toggle */}
           <button
             id="mobile-menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
+            onClick={() => setOpenLocation(menuOpen ? null : location.key)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
@@ -130,7 +139,6 @@ export function Navbar() {
         {menuOpen && (
           <div
             id="mobile-menu"
-            role="menu"
             style={{
               borderTop: '1px solid rgba(30, 30, 30, 0.12)',
               background: 'var(--white)',
@@ -146,7 +154,7 @@ export function Navbar() {
                   <NavLink
                     to={link.to}
                     end={link.to === '/'}
-                    role="menuitem"
+                    onClick={() => setOpenLocation(null)}
                     className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
                     style={{ padding: '0.65rem 0.85rem', fontSize: '0.88rem' }}
                   >

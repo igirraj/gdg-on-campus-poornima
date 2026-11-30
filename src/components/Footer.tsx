@@ -6,6 +6,8 @@ import { socialLinks } from '../data/social';
 const GDG_LOGO_LIGHT =
   'https://res.cloudinary.com/startup-grind/image/upload/dpr_2.0,fl_sanitize/v1/gcs/platform-data-goog/contentbuilder/GDG-Lockup-1Line-White_YJOeW4C.png';
 
+const copyrightYear = new Date().getFullYear();
+
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/about', label: 'About' },
@@ -184,7 +186,7 @@ export function Footer() {
           }}
         >
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)' }}>
-            © {new Date().getFullYear()} GDG on Campus Poornima University
+            © {copyrightYear} GDG on Campus Poornima University
           </p>
           <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.72rem', color: 'rgba(255,255,255,0.45)' }}>
             Built by the community · Not an official Google product

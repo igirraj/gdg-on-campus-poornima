@@ -1,5 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { createPortal } from 'react-dom';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { Search, X, ArrowRight } from 'lucide-react';
 
 interface CommandItem {
@@ -37,6 +39,8 @@ export function CommandPalette() {
     setSelected(0);
   }, []);
 
+  const dialogRef = useDialogFocus(open, close);
+
   const goTo = useCallback(
     (to: string) => {
       navigate(to);
@@ -60,15 +64,18 @@ export function CommandPalette() {
   useEffect(() => {
     if (!open) return;
     const onKeydown = (e: KeyboardEvent) => {
+      // Buttons keep their native Enter behavior; only search uses shortcuts.
+      if (!(e.target instanceof HTMLInputElement)) return;
       if (e.key === 'ArrowDown') {
         e.preventDefault();
-        setSelected((s) => Math.min(s + 1, filtered.length - 1));
+        setSelected((s) => Math.max(0, Math.min(s + 1, filtered.length - 1)));
       }
       if (e.key === 'ArrowUp') {
         e.preventDefault();
         setSelected((s) => Math.max(s - 1, 0));
       }
       if (e.key === 'Enter' && filtered[selected]) {
+        e.preventDefault();
         goTo(filtered[selected].to);
       }
     };
@@ -78,8 +85,10 @@ export function CommandPalette() {
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label="Command Palette"
@@ -104,7 +113,8 @@ export function CommandPalette() {
           background: 'var(--white)',
           border: '2.5px solid var(--ink)',
           boxShadow: '6px 6px 0 var(--ink)',
-          overflow: 'hidden',
+          overflowY: 'auto',
+          maxHeight: '80dvh',
         }}
       >
         {/* Header */}
@@ -120,7 +130,6 @@ export function CommandPalette() {
         >
           <Search size={18} style={{ color: 'var(--blue)' }} />
           <input
-            autoFocus
             type="text"
             placeholder="Type a page or command to navigate..."
             value={query}
@@ -130,6 +139,7 @@ export function CommandPalette() {
             }}
             style={{
               flex: 1,
+              minWidth: 0,
               border: 'none',
               background: 'transparent',
               fontFamily: 'var(--font-heading)',
@@ -229,6 +239,6 @@ export function CommandPalette() {
           <span>esc close</span>
         </div>
       </div>
-    </div>
+    </div>, document.body
   );
 }

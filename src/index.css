@@ -301,13 +301,13 @@ kbd {
 /* Card grids */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
   gap: 1.25rem;
 }
 
 .card-grid-sm {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   gap: 1.25rem;
 }
 
@@ -2211,4 +2211,35 @@ kbd {
   .admin-form-grid {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* Small screens: keep content inside its grid cell and controls finger-friendly. */
+.section-container { min-width: 0; }
+.about-tile-grid { min-width: 0; }
+@media (max-width: 480px) {
+  .about-tile-grid { grid-template-columns: 1fr !important; }
+}
+.hero-grid > *, .about-grid > *, .contact-grid > *, .detail-grid > *,
+.builder-card-grid > *, .card-grid > *, .card-grid-sm > * { min-width: 0; }
+.breadcrumb li { overflow-wrap: anywhere; }
+#mobile-menu { max-height: calc(100dvh - 4.25rem); overflow-y: auto; }
+@media (max-width: 600px) {
+  .section-container { padding-inline: 1rem; }
+  .btn, .nav-join, .filter-pill, .carousel-toggle, .mobile-menu-btn { min-height: 44px; }
+  .mobile-menu-btn { min-width: 44px; }
+  button[id^="bookmark-"], .back-to-top,
+  button[aria-label="Close command palette"] { min-width: 44px; min-height: 44px; }
+  #mobile-menu .nav-link, .chapter-option { min-height: 44px; }
+  .btn, .nav-join { white-space: normal; text-align: center; }
+  .navbar .section-container > div > a { min-width: 0; flex-shrink: 1 !important; }
+  .navbar img { height: auto !important; max-height: 24px; }
+  input.neo-input, select.neo-input, textarea.neo-input { font-size: 16px; }
+  .hero-terminal { min-width: 0; width: 19.5rem; max-width: calc(100vw - 2rem); }
+  .home-hero .hero-visual { max-width: 100%; }
+  .home-hero .hero-info-card { max-width: 100%; }
+  .stats-grid { gap: .85rem; }
+  .home-hero .stat-cell { padding: 1rem .7rem; }
+  .stat-label { overflow-wrap: anywhere; letter-spacing: .04em; }
+  .program-marquee-group .program-card { height: 100%; }
+  .neo-toast { max-width: calc(100vw - 2rem); white-space: normal; }
 }

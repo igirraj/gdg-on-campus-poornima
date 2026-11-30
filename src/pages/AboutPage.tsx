@@ -153,6 +153,7 @@ function WhoWeAre() {
           </div>
 
           <div
+            className="about-tile-grid"
             style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
@@ -342,6 +343,7 @@ function WhatWeDo() {
 
           {/* Boxes — left column on desktop, mirroring “Who we are” */}
           <div
+            className="about-tile-grid"
             style={{
               order: 1,
               display: 'grid',

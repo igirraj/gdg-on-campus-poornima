@@ -1,4 +1,6 @@
 import { useState, useMemo } from 'react';
+import { createPortal } from 'react-dom';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { Image, X, ZoomIn } from 'lucide-react';
 import { galleryImages, galleryCategories } from '../data/gallery';
 
@@ -9,8 +11,11 @@ function ImageModal({
   image: (typeof galleryImages)[0];
   onClose: () => void;
 }) {
-  return (
+  const dialogRef = useDialogFocus(true, onClose);
+  return createPortal(
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={image.alt}
@@ -65,7 +70,7 @@ function ImageModal({
           </p>
         )}
       </div>
-    </div>
+    </div>, document.body
   );
 }
 

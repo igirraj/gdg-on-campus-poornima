@@ -55,7 +55,7 @@ export default function EventsPage() {
         (selectedStatus === 'Past' && event.status === 'past') ||
         (selectedStatus === 'Upcoming' && event.status === 'upcoming');
 
-      const matchBookmark = !showBookmarked || isBookmarked(event.id);
+      const matchBookmark = !showBookmarked || bookmarked.includes(event.id);
 
       return matchQuery && matchCategory && matchStatus && matchBookmark;
     });

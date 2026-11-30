@@ -112,7 +112,7 @@ export default function EventDetailPage() {
               flexWrap: 'wrap',
             }}
           >
-            <div style={{ flex: 1, minWidth: '280px' }}>
+            <div style={{ flex: 1, minWidth: 'min(280px, 100%)' }}>
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1.25rem' }}>
                 <span className={tagClass}>
                   <Tag size={10} aria-hidden="true" />
