@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
@@ -27,6 +28,14 @@ import AdminContacts from './admin/AdminContacts';
 import AdminSettings from './admin/AdminSettings';
 
 function App() {
+  useEffect(() => {
+    const blockRightClick = (event: MouseEvent) => {
+      if (event.button === 2) event.preventDefault();
+    };
+    document.addEventListener('contextmenu', blockRightClick);
+    return () => document.removeEventListener('contextmenu', blockRightClick);
+  }, []);
+
   return (
     <BrowserRouter>
       <ScrollToTop />
