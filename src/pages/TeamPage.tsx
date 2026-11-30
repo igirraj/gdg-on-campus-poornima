@@ -4,7 +4,6 @@ import { getCurrentTeam, getPreviousTeamsByChapter, getTeamByCategory, teamCateg
 import type { TeamMember } from '../data/team';
 import { socialLinks } from '../data/social';
 import { TeamPortrait } from '../components/TeamPortrait';
-import { useTeamStore } from '../hooks/useTeamStore';
 
 /* ---------------------------------------------------------------
    Copyable community card
@@ -399,11 +398,10 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
 export default function TeamPage() {
   const [view, setView] = useState<'current' | 'previous'>('current');
   const [selectedChapterId, setSelectedChapterId] = useState(previousChapters[0]?.id ?? '');
-  const { members } = useTeamStore();
-  const currentMembers = getCurrentTeam(members);
+  const currentMembers = getCurrentTeam();
   const groupedByCategory = getTeamByCategory(currentMembers);
   const orderedCategories = teamCategories.filter((cat) => groupedByCategory[cat]);
-  const chapters = getPreviousTeamsByChapter(members);
+  const chapters = getPreviousTeamsByChapter();
   const previousCount = chapters.reduce((n, c) => n + c.members.length, 0);
   const selectedChapter =
     chapters.find((c) => c.chapter.id === selectedChapterId) ?? chapters[0];

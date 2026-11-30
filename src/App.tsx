@@ -20,7 +20,6 @@ import AdminLayout from './admin/AdminLayout';
 import AdminLogin from './admin/AdminLogin';
 import AdminDashboard from './admin/AdminDashboard';
 import AdminTeam from './admin/AdminTeam';
-import TeamDemo from './admin/TeamDemo';
 import AdminEvents from './admin/AdminEvents';
 import AdminGallery from './admin/AdminGallery';
 import AdminBlog from './admin/AdminBlog';
@@ -31,8 +30,6 @@ function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      {/* Outside <Routes> so it floats above every page (incl. admin) and
-          never inherits a route's stacking context. */}
       <CustomCursor />
       <Routes>
         {/* Public routes */}
@@ -65,7 +62,6 @@ function App() {
 
         {/* Admin routes */}
         <Route path="/admin/login" element={<AdminLogin />} />
-        <Route path="/admin/team-demo" element={<TeamDemo />} />
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<AdminDashboard />} />
           <Route path="team" element={<AdminTeam />} />

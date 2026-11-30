@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Zap, Code2, Users, Globe, ArrowUpRight, Camera } from 'lucide-react';
 import { events } from '../data/events';
-import { useTeamStore } from '../hooks/useTeamStore';
+import { teamMembers } from '../data/team';
 import { TeamPortrait } from '../components/TeamPortrait';
 import { EventCard } from '../components/EventCard';
 import { useBookmarks } from '../hooks/useBookmarks';
@@ -664,7 +664,7 @@ function Programs() {
    --------------------------------------------------------------- */
 function TeamPreview() {
   // Devika in the centre card, flanked by the two co-organisers
-  const { members } = useTeamStore();
+  const members = teamMembers;
   const preferredOrder = ['raghav-arora', 'devika-kanoongo', 'keshav-verma'];
   const preview = members.filter(member => member.isCurrent && member.category === 'Organiser')
     .sort((a, b) => {

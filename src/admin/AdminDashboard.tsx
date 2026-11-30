@@ -1,12 +1,11 @@
 import { Users, Calendar, Image, BookOpen, MessageSquare } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { useTeamStore } from '../hooks/useTeamStore';
+import { teamMembers } from '../data/team';
 import { events } from '../data/events';
 import { galleryImages } from '../data/gallery';
 import { blogPosts } from '../data/blog';
 
 export default function AdminDashboard() {
-  const { members: teamMembers } = useTeamStore();
   const stats = [
     { label: 'Team Members', value: teamMembers.length, icon: Users, color: 'var(--blue)', to: '/admin/team' },
     { label: 'Events', value: events.length, icon: Calendar, color: 'var(--yellow)', to: '/admin/events' },

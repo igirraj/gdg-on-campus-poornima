@@ -196,7 +196,6 @@ export default function AdminLogin() {
               background: 'var(--gray-50)',
             }}
           >
-            <Link to="/admin/team-demo" className="btn btn-secondary" style={{ display: 'flex', justifyContent: 'center', marginBottom: '1rem' }}>Open local team demo</Link>
             <p
               style={{
                 fontFamily: 'var(--font-mono)',
